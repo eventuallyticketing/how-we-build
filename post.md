@@ -51,6 +51,7 @@ AI makes it cheap to write code, so the work moved to checking it. These are the
 - **A checklist nobody can skip.** The "ready to merge" label can only be applied by a script that re-checks every step: reviews green, tests green, notes written, and nothing put off without an issue to track it. It exists because the label used to be the last line of a long checklist, which made it the easy line to jump to.
 - **Saving work is never blocked.** Checks warn instead of refusing, so finished work always gets backed up and seen. A blocked save once left a full day of finished work stuck on one laptop for ten hours.
 - **Watching after it ships.** Most deploys get a walk-through on the practice copy first. The whole test suite runs again right before each deploy, and once it's live, health checks keep an eye on errors, slow pages and background jobs.
+- **Accessibility checks.** A script opens every page a ticket buyer sees, from the embedded calendar to the event pages and checkout, and tests them in a real browser against the accessibility standard (WCAG 2.1 AA), including every kind of fault two outside audits found. A fault it proves gets fixed, not put off. Next it will check changes before they merge and run once a week on its own.
 
 ## The daily and weekly rhythm
 
