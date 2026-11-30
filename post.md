@@ -34,8 +34,8 @@ Anything the checks or the reviewer find loops back to the AI session that built
 5. **Tests and AI review.** Every save runs the checks in the background. When the work is ready, the AI reviewer reads it for bugs.
 6. **Staging try-out.** The change goes onto the practice copy of the app and gets clicked through in a real browser, at desktop and phone sizes.
 7. **Handoff note.** The author writes what the work was for, what was checked and where, and what's still uncertain, then labels it "Ready for Zack".
-8. **Zack merges.** He reads the change and the note and merges it into the main code.
-9. **Ship to customers.** The full test suite runs once more, then Zack runs the deploy himself.
+8. **Zack merges.** He reads the change and the note and merges it into the main code. He often merges several changes at one sitting, sometimes a dozen or more, and other changes go in on their own.
+9. **Ship to customers.** Before a deploy, an AI session usually walks the merged changes on the practice copy, the exact build customers will get, clicking through the main host and buyer pages at desktop and phone sizes. Anything it finds is fixed before the deploy. The full test suite runs once more, then Zack runs the deploy himself.
 10. **Watch and tell.** Health checks watch for trouble, and Friday's update tells customers nothing directly: it's our internal summary of what got better, and it shapes what we send them.
 
 ## The safety rails
@@ -48,9 +48,9 @@ AI makes it cheap to write code, so the work moved to checking it. These are the
 - **A second set of AI eyes, held to a proof standard.** The AI reviewer reads every change for bugs. A finding only blocks if it comes with a failing test or a way to reproduce it, except anything about security, money or lost data, which always blocks.
 - **Riskier changes get more scrutiny.** Each change gets an automatic risk score from what it touches. Payments, sign-in and syncing get a stronger review and an outside reviewer, and the riskiest changes need a real walk-through on the practice copy, not just a note saying it was fine.
 - **Practice copy first.** Staging is a full copy of the app on its own server. Anything that depends on how a customer's real site looks gets judged there, because judging a design against made-up test data once cost us a full day.
-- **A checklist nobody can skip.** The "ready to merge" label can only be applied by a script that re-checks every step: reviews green, tests green, notes written, follow-ups filed. It exists because the label used to be the last line of a long checklist, which made it the easy line to jump to.
+- **A checklist nobody can skip.** The "ready to merge" label can only be applied by a script that re-checks every step: reviews green, tests green, notes written, and nothing put off without an issue to track it. It exists because the label used to be the last line of a long checklist, which made it the easy line to jump to.
 - **Saving work is never blocked.** Checks warn instead of refusing, so finished work always gets backed up and seen. A blocked save once left a full day of finished work stuck on one laptop for ten hours.
-- **Watching after it ships.** The whole test suite runs again right before each deploy, and once it's live, health checks keep an eye on errors, slow pages and background jobs.
+- **Watching after it ships.** Most deploys get a walk-through on the practice copy first. The whole test suite runs again right before each deploy, and once it's live, health checks keep an eye on errors, slow pages and background jobs.
 
 ## The daily and weekly rhythm
 
@@ -63,6 +63,7 @@ Most of the routine runs on a timer, so the two of us spend our attention on dec
 | Every few hours | Production health check. It posts to our health channel in Slack only when something is worth acting on | Scheduled helper |
 | Several times a day | A check on which work is waiting on Zack, so nobody sits blocked | Chief-of-staff assistant |
 | Overnight | A triage pass over new errors and a sweep of open issues, which can turn small fixes into changes ready for review in the morning | Scheduled helpers |
+| Before a deploy | Usually a walk-through of the merged changes on the practice copy, then the full test suite runs once more | An AI session, then Zack |
 | Each morning | One ranked list and a single pinned "next up" | Chief-of-staff assistant, then Zack |
 | Mondays | Batched library and security updates, and a look at which review step actually caught bugs last week | Zack, with AI help |
 | Fridays | An internal summary of what got better for customers that week, written from what shipped. We use it to shape the updates we send out | Scheduled helper, posted to our team Slack |
@@ -90,7 +91,7 @@ The working day is five skills, and only the last one is a ceremony. The "Where 
 | /save | Backs up the work, pulls in the other person's latest changes and writes the "why" note. It takes about three seconds, so we run it constantly | Built on a branch |
 | /qa | Opens a real browser and clicks through whatever changed, at desktop and phone sizes, then reports anything that breaks our design system | Staging try-out |
 | /done | Writes the handoff note, runs an independent audit, deals with what it finds, and only then labels the work Ready for Zack | Handoff note |
-| /wrap | The closing ceremony: changelog entry, session write-up, follow-ups filed as issues, and the final checklist | Zack merges |
+| /wrap | The closing ceremony: changelog entry, session write-up, small leftovers fixed on the spot, and the final checklist | Zack merges |
 
 A few more skills do the thinking work around the code:
 
@@ -134,7 +135,7 @@ Where we're headed is a mix: mostly local, plus cloud sessions for when Zack is 
 
 ## It keeps changing
 
-Most of the rails above were added as we learned what the factory needed. A blocked save stranded a day of work, so saving can't be blocked. An outside bug-finding service got too expensive, so we built our own reviewer. Our hosted test minutes ran out every month, so the checks moved onto our own laptops and report back to GitHub, where we track the code.
+Most of the rails above were added as we learned what the factory needed. A blocked save stranded a day of work, so saving can't be blocked. An outside bug-finding service got too expensive, so we built our own reviewer. Our hosted test minutes ran out every month, so the checks moved onto our own laptops and report back to GitHub, where we track the code. Sessions were filing every leftover as a new issue, until those leftovers made up nearly two thirds of what we opened in two weeks. Now a small leftover gets fixed in the same change, and only something a customer would notice, or a call one of us has to make, becomes an issue.
 
 A few things have held steady through all of it:
 
@@ -143,3 +144,5 @@ A few things have held steady through all of it:
 - **Cut what doesn't earn its keep.** We count which steps actually catch bugs, and a step that never does gets questioned.
 
 Ask us again in a month and some of this will have moved. That's the point: the factory is a product too, and we keep shipping it.
+
+To see how this page has changed day by day, visit build.eventuallyticketing.com.
