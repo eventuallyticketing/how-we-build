@@ -115,6 +115,21 @@ And the scripts that hold it together:
 
 The scheduled helpers in the rhythm table are skills too, run on a timer instead of by hand.
 
+## Inspiration (lovingly borrowed)
+
+Most of how we work started as someone else's good idea. These are the people and projects we borrowed from, with thanks.
+
+- **Kieran Klaassen and compound engineering, from Every:** first and foremost. His idea that each piece of work should make the next one easier is the backbone of the factory, and many of our planning and review helpers started as his.
+- **Claire Vo:** her post and her video helped us harden how we guard our AI spend against abuse.
+- **Lauren Tan (poteto) and pstack:** her skills pushed us to turn rules an AI grades itself against into checks that simply pass or fail.
+- **Craig Hewitt:** his security recommendations are the base for the team security policy we're writing for ourselves.
+- **Jason Cohen and A Smart Bear:** his max MRR, the plateau a business heads toward, is the number we watch every day, with a weekly AI coach built on it at Jesse Hanley's suggestion.
+- **Hiten Shah's Early Access Playbook:** our fit check judges every piece of work against it before we build, because the faster you can build, the faster you need to learn.
+- **Cloudflare's security audit skill:** our pre-review audit borrows its best trick, which is that every finding gets a fresh reader whose only job is to prove it wrong.
+- **Corey Haines' marketing skills:** where our marketing and positioning work starts.
+- **Kai Davis:** after reading this page, Kai suggested our wrap-up step learn from each session and propose new rules and skills for us to approve. We've drafted it into how we close out work.
+- **Also borrowed:** Matt Pocock's skills for how we sort issues, rekpero's claude-bugbot-github-action as the start of our own AI reviewer, the briiirussell cybersecurity skills, Semgrep's open-source rules, and Anthropic's Claude Code best practices.
+
 ## How we stay careful about security
 
 We keep the details of our security setup private, but the habits behind it are worth sharing, because most of them cost a small team very little once they're automated.
