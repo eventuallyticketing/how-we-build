@@ -126,6 +126,7 @@ Most of how we work started as someone else's good idea. These are the people an
 - **Jason Cohen and A Smart Bear:** his max MRR, the plateau a business heads toward, is the number we watch every day, with a weekly AI coach built on it at Jesse Hanley's suggestion.
 - **Hiten Shah's Early Access Playbook:** our fit check judges every piece of work against it before we build, because the faster you can build, the faster you need to learn.
 - **Cloudflare's security audit skill:** our pre-review audit borrows its best trick, which is that every finding gets a fresh reader whose only job is to prove it wrong.
+- **Josh Pigford:** two of his skills run here. His bug finder hunts the code we've already shipped every week and files only the bugs it can prove, and his security audit sweeps the whole codebase and its history for leaked keys and poisoned packages.
 - **Corey Haines' marketing skills:** where our marketing and positioning work starts.
 - **Kai Davis:** after reading this page, Kai suggested our wrap-up step learn from each session and propose new rules and skills for us to approve. We've drafted it into how we close out work.
 - **Also borrowed:** Matt Pocock's skills for how we sort issues, rekpero's claude-bugbot-github-action as the start of our own AI reviewer, the briiirussell cybersecurity skills, Semgrep's open-source rules, and Anthropic's Claude Code best practices.
