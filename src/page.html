@@ -124,6 +124,7 @@ label.chk input { accent-color: var(--accent); width: 16px; height: 16px; }
 .post .byline { font: 500 13px/1.4 var(--f-mono); color: var(--muted); margin-top: 8px; }
 .post ul, .post ol { padding-left: 1.3em; margin-bottom: 0; display: flex; flex-direction: column; gap: 8px; }
 .post strong { font-weight: 600; }
+.post a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
 .post table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; min-width: 520px; }
 .post th, .post td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
@@ -246,11 +247,16 @@ function parse(md) {
 
 function tokenize(text) {
   const out = [];
-  const re = /\*\*(.+?)\*\*/g;
+  // Bold as **text**, and links as [text](https://...). Only https links are kept.
+  const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g;
   let last = 0, m;
   // Words, punctuation and spaces are separate tokens, so "workaround" and "workaround," compare as one word plus a comma
-  const push = (s, bold) => (s.match(/[\p{L}\p{N}'’\/_-]+|\s+|[^\p{L}\p{N}\s]/gu) || []).forEach((w) => out.push({ w, b: bold }));
-  while ((m = re.exec(text))) { push(text.slice(last, m.index), false); push(m[1], true); last = re.lastIndex; }
+  const push = (s, bold, href = "") => (s.match(/[\p{L}\p{N}'’\/_-]+|\s+|[^\p{L}\p{N}\s]/gu) || []).forEach((w) => out.push({ w, b: bold, h: href }));
+  while ((m = re.exec(text))) {
+    push(text.slice(last, m.index), false);
+    if (m[1] !== undefined) push(m[1], true); else push(m[2], false, m[3]);
+    last = re.lastIndex;
+  }
   push(text.slice(last), false);
   return out;
 }
@@ -272,7 +278,7 @@ function lcs(a, b, eq) {
   while (j < m) ops.push({ op: "ins", b: b[j++] });
   return ops;
 }
-const tokEq = (x, y) => x.b === y.b && (x.w === y.w || (!x.w.trim() && !y.w.trim()));
+const tokEq = (x, y) => x.b === y.b && x.h === y.h && (x.w === y.w || (!x.w.trim() && !y.w.trim()));
 // Make word diffs read like edits: a lone space between two changes joins them,
 // and each joined change shows all removed words first, then all added words.
 function tidy(ops) {
@@ -349,13 +355,14 @@ function runs(items) { // items: [{st, t:{w,b}}] -> html with merged spans
   const flush = () => {
     if (!cur) return;
     let s = cur.b ? "<strong>" + buf + "</strong>" : buf;
+    if (cur.h) s = '<a href="' + esc(cur.h) + '">' + s + "</a>";
     if (cur.st === "ins") s = "<ins>" + s + "</ins>";
     if (cur.st === "del") s = "<del>" + s + "</del>";
     html += s; buf = "";
   };
   for (const it of items) {
     const w = it.t.w;
-    if (!cur || cur.st !== it.st || cur.b !== it.t.b) { flush(); cur = { st: it.st, b: it.t.b }; }
+    if (!cur || cur.st !== it.st || cur.b !== it.t.b || cur.h !== it.t.h) { flush(); cur = { st: it.st, b: it.t.b, h: it.t.h }; }
     buf += esc(w);
   }
   flush();

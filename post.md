@@ -123,6 +123,7 @@ Most of how we work started as someone else's good idea. These are the people an
 - **Claire Vo:** her post and her video helped us harden how we guard our AI spend against abuse.
 - **Lauren Tan (poteto) and pstack:** her skills pushed us to turn rules an AI grades itself against into checks that simply pass or fail.
 - **Craig Hewitt:** his security recommendations are the base for the team security policy we're writing for ourselves.
+- **Jesse Hanley:** [his thread and video on hardening a web app against bad actors](https://x.com/jessethanley/status/2130177775973912584) gave us the checklist we're working through to harden Eventually, from alerts on strange traffic to checks at signup.
 - **Jason Cohen and A Smart Bear:** his max MRR, the plateau a business heads toward, is the number we watch every day, with a weekly AI coach built on it at Jesse Hanley's suggestion.
 - **Hiten Shah's Early Access Playbook:** our fit check judges every piece of work against it before we build, because the faster you can build, the faster you need to learn.
 - **Cloudflare's security audit skill:** our pre-review audit borrows its best trick, which is that every finding gets a fresh reader whose only job is to prove it wrong.

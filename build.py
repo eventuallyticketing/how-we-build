@@ -65,10 +65,14 @@ def to_slider_md(md):
 
 
 def inline(text):
+    # Bold as **text**, and links as [text](https://...). Only https links are kept.
     out, last = [], 0
-    for m in re.finditer(r"\*\*(.+?)\*\*", text):
+    for m in re.finditer(r"\*\*(.+?)\*\*|\[([^\]]+)\]\((https://[^\s)]+)\)", text):
         out.append(html.escape(text[last:m.start()]))
-        out.append("<strong>" + html.escape(m.group(1)) + "</strong>")
+        if m.group(1) is not None:
+            out.append("<strong>" + html.escape(m.group(1)) + "</strong>")
+        else:
+            out.append(f'<a href="{html.escape(m.group(3))}">{html.escape(m.group(2))}</a>')
         last = m.end()
     out.append(html.escape(text[last:]))
     return "".join(out)
